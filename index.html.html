@@ -1,0 +1,783 @@
+:HSC Science Study Corner:index.html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSC Science Study Corner - এইচএসসি বিজ্ঞান কর্নার</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header & Navigation -->
+    <header class="bg-gradient-to-r from-indigo-700 via-purple-700 to-indigo-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3 mb-3 md:mb-0">
+                <div class="bg-white text-indigo-700 p-2.5 rounded-xl shadow-md">
+                    <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-wide">HSC Science Study Corner</h1>
+                    <p class="text-xs text-purple-200">বিজ্ঞান বিভাগের শিক্ষার্থীদের জন্য একটি সম্পূর্ণ ডিজিটাল সহায়িকা</p>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none absolute right-4 top-5">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav id="nav-menu" class="hidden md:flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-1 w-full md:w-auto mt-3 md:mt-0 transition-all duration-300">
+                <button onclick="switchTab('home')" class="tab-link px-4 py-2 rounded-lg bg-indigo-900 text-white font-medium flex items-center gap-2 hover:bg-indigo-600 transition">
+                    <i class="fa-solid fa-house"></i> হোম
+                </button>
+                <button onclick="switchTab('physics')" class="tab-link px-4 py-2 rounded-lg text-slate-100 hover:bg-indigo-600 font-medium flex items-center gap-2 transition">
+                    <i class="fa-solid fa-atom"></i> পদার্থবিজ্ঞান
+                </button>
+                <button onclick="switchTab('chemistry')" class="tab-link px-4 py-2 rounded-lg text-slate-100 hover:bg-indigo-600 font-medium flex items-center gap-2 transition">
+                    <i class="fa-solid fa-flask"></i> রসায়ন
+                </button>
+                <button onclick="switchTab('math')" class="tab-link px-4 py-2 rounded-lg text-slate-100 hover:bg-indigo-600 font-medium flex items-center gap-2 transition">
+                    <i class="fa-solid fa-calculator"></i> উচ্চতর গণিত
+                </button>
+                <button onclick="switchTab('biology')" class="tab-link px-4 py-2 rounded-lg text-slate-100 hover:bg-indigo-600 font-medium flex items-center gap-2 transition">
+                    <i class="fa-solid fa-dna"></i> জীববিজ্ঞান
+                </button>
+                <button onclick="switchTab('planner')" class="tab-link px-4 py-2 rounded-lg text-slate-100 hover:bg-indigo-600 font-medium flex items-center gap-2 transition">
+                    <i class="fa-solid fa-calendar-check"></i> স্টাডি প্ল্যানার
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full">
+
+        <!-- ================= HOME SECTION ================= -->
+        <div id="home-section" class="tab-content block space-y-8 animate-fadeIn">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-br from-indigo-900 to-purple-800 text-white rounded-3xl p-6 md:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-4 max-w-xl text-center md:text-left">
+                    <span class="bg-purple-600 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">HSC Batch 2026/2027</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold leading-tight">এইচএসসি বিজ্ঞান প্রস্তুতিকে করো আরও সহজ ও কার্যকর!</h2>
+                    <p class="text-purple-100 text-base md:text-lg">এখানে পদার্থবিজ্ঞান, রসায়ন, গণিত ও জীববিজ্ঞানের জটিল টপিকগুলো সহজভাবে উপস্থাপনের পাশাপাশি থাকছে লাইভ সলভার টুলস ও ডেইলি পড়ার প্ল্যানার।</p>
+                    <div class="pt-2 flex flex-wrap gap-3 justify-center md:justify-start">
+                        <button onclick="switchTab('physics')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-900 font-bold px-6 py-3 rounded-xl shadow-lg hover:shadow-emerald-500/20 transition flex items-center gap-2">
+                            পড়া শুরু করো <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button onclick="switchTab('planner')" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3 rounded-xl transition flex items-center gap-2">
+                            রুটিন সাজাও <i class="fa-solid fa-calendar"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="w-full md:w-2/5 max-w-[280px] md:max-w-none flex justify-center">
+                    <svg class="w-64 h-64 text-indigo-300 drop-shadow-lg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M100 20C55.8 20 20 55.8 20 100C20 144.2 55.8 180 100 180C144.2 180 180 144.2 180 100C180 55.8 144.2 20 100 20ZM100 165C64.1 165 35 135.9 35 100C35 64.1 64.1 35 100 35C135.9 35 165 64.1 165 100C165 135.9 135.9 165 100 165Z" fill="currentColor" fill-opacity="0.2"/>
+                        <circle cx="100" cy="100" r="45" stroke="currentColor" stroke-width="6" stroke-dasharray="10 5" class="animate-[spin_40s_linear_infinite]"/>
+                        <path d="M60 100H140M100 60V140" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="100" cy="100" r="10" fill="currentColor"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Features Quick Links Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Physics Card -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-atom"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800">পদার্থবিজ্ঞান ল্যাব</h3>
+                        <p class="text-sm text-slate-500 mb-4">ভেক্টর, বলবিদ্যা ও প্রাসের গতির সূত্রাবলী এবং লাইভ ম্যাথ ক্যালকুলেটর টুলস।</p>
+                    </div>
+                    <button onclick="switchTab('physics')" class="text-amber-600 font-semibold text-sm flex items-center gap-1.5 hover:gap-2.5 transition-all">
+                        অধ্যয়ন করো <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Chemistry Card -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-flask"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800">অর্গানিক কেমিস্ট্রি হাব</h3>
+                        <p class="text-sm text-slate-500 mb-4">রাসায়নিক বিক্রিয়া ও জৈব যৌগের গুরুত্বপূর্ণ রুপান্তরসমূহের চার্ট ও শর্টকাট নোটস।</p>
+                    </div>
+                    <button onclick="switchTab('chemistry')" class="text-teal-600 font-semibold text-sm flex items-center gap-1.5 hover:gap-2.5 transition-all">
+                        অধ্যয়ন করো <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Math Card -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800">গণিত সলভার</h3>
+                        <p class="text-sm text-slate-500 mb-4">ক্যালকুলাস ও জটিল সংখ্যার ফর্মুলা শিট এবং অটোমেটিক দ্বিঘাত সমীকরণ সমাধানকারী।</p>
+                    </div>
+                    <button onclick="switchTab('math')" class="text-sky-600 font-semibold text-sm flex items-center gap-1.5 hover:gap-2.5 transition-all">
+                        অধ্যয়ন করো <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Biology Card -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-dna"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-slate-800">জীববিজ্ঞান ট্র্যাকার</h3>
+                        <p class="text-sm text-slate-500 mb-4">উদ্ভিদবিজ্ঞান ও প্রাণিবিজ্ঞানের বিভিন্ন জটিল অধ্যায়ের গুরুত্বপূর্ণ ফ্ল্যাশকার্ডসমূহ।</p>
+                    </div>
+                    <button onclick="switchTab('biology')" class="text-emerald-600 font-semibold text-sm flex items-center gap-1.5 hover:gap-2.5 transition-all">
+                        অধ্যয়ন করো <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Motivation & Study Strategy -->
+            <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-100 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                <div class="md:col-span-2 space-y-4">
+                    <h3 class="text-xl md:text-2xl font-bold text-slate-800"><i class="fa-regular fa-lightbulb text-amber-500 mr-2"></i> এইচএসসি সায়েন্সে সফল হওয়ার কার্যকরী টিপস:</h3>
+                    <ul class="space-y-2 text-slate-600 list-disc list-inside">
+                        <li><strong class="text-slate-800">মূল বই পড়া:</strong> গাণিতিক সমস্যার আগে পদার্থবিজ্ঞান ও রসায়নের থিওরি ভালো করে বুঝে নিন।</li>
+                        <li><strong class="text-slate-800">রুটিন মেনে রিভিশন:</strong> নতুন অধ্যায় পড়ার পাশাপাশি পেছনের পড়াগুলো প্রতি সপ্তাহে অন্তত একবার রিভিশন দিন।</li>
+                        <li><strong class="text-slate-800">চিত্র অংকন অনুশীলন:</strong> জীববিজ্ঞানের ভালো মার্কস নিশ্চিত করতে গুরুত্বপূর্ণ চিত্রগুলো হাত দিয়ে আঁকার প্র্যাকটিস করুন।</li>
+                        <li><strong class="text-slate-800">বিগত বছরের প্রশ্ন ব্যাংক:</strong> অধ্যায় শেষ করে অবশ্যই বোর্ড পরীক্ষার প্রশ্নগুলো নিজে নিজে সমাধান করার চেষ্টা করুন।</li>
+                    </ul>
+                </div>
+                <div class="bg-indigo-50 rounded-2xl p-6 text-center space-y-3">
+                    <div class="text-indigo-600 text-3xl"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="italic text-slate-700 font-medium text-sm">"সফলতা রাতারাতি আসে না, এটি প্রতিদিনের ছোট ছোট প্রচেষ্টার যোগফল।"</p>
+                    <p class="text-xs font-bold text-indigo-700 uppercase tracking-wider">- আত্মবিশ্বাস বৃদ্ধি কর্নার</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= PHYSICS SECTION ================= -->
+        <div id="physics-section" class="tab-content hidden space-y-8 animate-fadeIn">
+            <!-- Header Physics -->
+            <div class="border-b border-slate-200 pb-4">
+                <h2 class="text-3xl font-extrabold text-slate-800 flex items-center gap-3">
+                    <span class="p-2.5 bg-amber-500 text-white rounded-2xl"><i class="fa-solid fa-atom"></i></span>
+                    পদার্থবিজ্ঞান (Physics)
+                </h2>
+                <p class="text-slate-500 mt-2">এইচএসসি প্রথম ও দ্বিতীয় পত্রের গুরুত্বপূর্ণ বিষয় ও ম্যাথ ফর্মুলা সিমুলেটর</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Physics Cheat Sheet / Formula -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Unit 1: Vector -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-lg text-indigo-700 mb-4 flex items-center gap-2">
+                            <span class="w-2 h-6 bg-indigo-500 rounded-full"></span> ১. ভেক্টর (Vector)
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-slate-50 p-4 rounded-xl">
+                                <span class="text-xs font-bold text-slate-400 block mb-1">লব্ধির মান ও দিক</span>
+                                <p class="font-mono text-slate-700 font-bold text-sm bg-white p-2 rounded border border-slate-100">$R = \sqrt{P^2 + Q^2 + 2PQ\cos\alpha}$</p>
+                                <p class="font-mono text-slate-700 font-bold text-sm bg-white p-2 rounded border border-slate-100 mt-2">$\theta = \tan^{-1}\left(\frac{Q\sin\alpha}{P + Q\cos\alpha}\right)$</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl">
+                                <span class="text-xs font-bold text-slate-400 block mb-1">ডট ও ক্রস গুণন</span>
+                                <p class="font-mono text-slate-700 font-bold text-sm bg-white p-2 rounded border border-slate-100">$\mathbf{P} \cdot \mathbf{Q} = PQ\cos\theta$ (স্কেলার)</p>
+                                <p class="font-mono text-slate-700 font-bold text-sm bg-white p-2 rounded border border-slate-100 mt-2">$|\mathbf{P} \times \mathbf{Q}| = PQ\sin\theta$ (ভেক্টর)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 2: Newtonian Mechanics -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-lg text-indigo-700 mb-4 flex items-center gap-2">
+                            <span class="w-2 h-6 bg-indigo-500 rounded-full"></span> ২. নিউটনীয় বলবিদ্যা ও কাজ-শক্তি
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-slate-50 p-4 rounded-xl">
+                                <span class="text-xs font-bold text-slate-400 block mb-1">কৌণিক গতিবিদ্যা</span>
+                                <p class="font-mono text-slate-700 font-bold text-sm bg-white p-2 rounded border border-slate-100">টর্ক: $\tau = I\alpha$</p>
+                                <p class="font-mono text-slate-700 font-bold text-sm bg-white p-2 rounded border border-slate-100 mt-2">কৌণিক ভরবেগ: $L = I\omega$</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl">
+                                <span class="text-xs font-bold text-slate-400 block mb-1">ব্যাংকিং কোণ</span>
+                                <p class="font-mono text-slate-700 font-bold text-sm bg-white p-2 rounded border border-slate-100">$\tan\theta = \frac{v^2}{rg}$</p>
+                                <p class="font-mono text-slate-700 font-bold text-sm bg-white p-2 rounded border border-slate-100 mt-2">$\sin\theta = \frac{h}{d}$ (উচ্চতা ও প্রস্থ)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Projectile Calculator (প্রাসের গতি) -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-4 text-amber-600">
+                            <i class="fa-solid fa-rocket text-xl"></i>
+                            <h3 class="font-bold text-lg">প্রাসের গতি ক্যালকুলেটর</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4 leading-relaxed">নিক্ষেপণ কোণ ($\theta$) এবং আদিবেগ ($v_0$) ইনপুট দিয়ে লাইভ সর্বোচ্চ উচ্চতা, পাল্লা এবং উড্ডয়নকাল হিসাব করুন।</p>
+                        
+                        <!-- Inputs -->
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">আদিবেগ $v_0$ (m/s)</label>
+                                <input id="proj-v0" type="number" value="20" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-400 font-semibold" placeholder="বেগ লিখুন...">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">নিক্ষেপণ কোণ $\theta$ (Degree)</label>
+                                <input id="proj-angle" type="number" value="45" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-400 font-semibold" placeholder="কোণ লিখুন...">
+                            </div>
+                            <button onclick="calculateProjectile()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 rounded-xl transition shadow-md">
+                                হিসাব করো
+                            </button>
+                        </div>
+
+                        <!-- Results display -->
+                        <div class="mt-6 space-y-3 pt-4 border-t border-slate-100">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium text-slate-600">সর্বোচ্চ উচ্চতা ($H$):</span>
+                                <span id="proj-result-h" class="font-mono font-bold text-amber-600 text-base">--- m</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium text-slate-600">অনুভূমিক পাল্লা ($R$):</span>
+                                <span id="proj-result-r" class="font-mono font-bold text-amber-600 text-base">--- m</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium text-slate-600">উড্ডয়নকাল ($T$):</span>
+                                <span id="proj-result-t" class="font-mono font-bold text-amber-600 text-base">--- s</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <span class="font-bold text-slate-700 block mb-0.5"><i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i>ব্যবহৃত সূত্রসমূহ:</span>
+                        $H = \frac{v_0^2 \sin^2\theta}{2g}$, $R = \frac{v_0^2 \sin(2\theta)}{g}$, $T = \frac{2v_0 \sin\theta}{g}$ <br>(g = 9.8 $ms^{-2}$ ধরে)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= CHEMISTRY SECTION ================= -->
+        <div id="chemistry-section" class="tab-content hidden space-y-8 animate-fadeIn">
+            <!-- Header Chemistry -->
+            <div class="border-b border-slate-200 pb-4">
+                <h2 class="text-3xl font-extrabold text-slate-800 flex items-center gap-3">
+                    <span class="p-2.5 bg-teal-500 text-white rounded-2xl"><i class="fa-solid fa-flask"></i></span>
+                    রসায়ন (Chemistry)
+                </h2>
+                <p class="text-slate-500 mt-2">জৈব যৌগ (Organic Chemistry) এবং গুরুত্বপূর্ণ রাসায়নিক বিক্রিয়ার সংকলন</p>
+            </div>
+
+            <!-- Reaction Study Deck / Flashcards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Reaction 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm space-y-4 hover:shadow-md transition">
+                    <span class="bg-teal-50 text-teal-700 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-tag"></i> আলডিহাইড ও কিটোন</span>
+                    <h4 class="font-extrabold text-lg text-slate-800">ক্যানিজারো বিক্রিয়া (Cannizzaro)</h4>
+                    <p class="text-sm text-slate-600">আলফা-হাইড্রোজেনহীন অ্যালডিহাইড গাঢ় ক্ষারের উপস্থিতিতে স্বতঃস্ফূর্ত জারণ-বিজারণের মাধ্যমে অ্যালকোহল ও জৈব এসিডের লবণ তৈরি করে।</p>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 font-mono text-xs text-slate-700">
+                        $2\text{HCHO} + \text{NaOH} \rightarrow \text{CH}_3\text{OH} + \text{HCOONa}$
+                    </div>
+                </div>
+
+                <!-- Reaction 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm space-y-4 hover:shadow-md transition">
+                    <span class="bg-teal-50 text-teal-700 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-tag"></i> হ্যালোজেন প্রতিস্থাপন</span>
+                    <h4 class="font-extrabold text-lg text-slate-800">হফম্যান ডিগ্রেডেশন বিক্রিয়া</h4>
+                    <p class="text-sm text-slate-600">এসিড অ্যামাইডকে ব্রোমিন এবং ক্ষারের উপস্থিতিতে উত্তপ্ত করলে ১টি কম কার্বন বিশিষ্ট প্রাইমারি অ্যামিন উৎপন্ন হয়।</p>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 font-mono text-xs text-slate-700">
+                        $\text{R-CONH}_2 + \text{Br}_2 + 4\text{KOH} \rightarrow \text{R-NH}_2 + \text{K}_2\text{CO}_3 + 2\text{KBr} + 2\text{H}_2\text{O}$
+                    </div>
+                </div>
+
+                <!-- Reaction 3 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm space-y-4 hover:shadow-md transition">
+                    <span class="bg-teal-50 text-teal-700 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-tag"></i> অসম্পৃক্ত হাইড্রোকার্বন</span>
+                    <h4 class="font-extrabold text-lg text-slate-800">মার্কোবনিলভ সূত্র (Markovnikov)</h4>
+                    <p class="text-sm text-slate-600">অপ্রতিসম অ্যালকিনের সাথে অপ্রতিসম বিকারকের যোগ বিক্রিয়ায় বিকারকের ঋণাত্মক অংশ কম হাইড্রোজেনযুক্ত কার্বনে যুক্ত হয়।</p>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 font-mono text-xs text-slate-700">
+                        $\text{CH}_3\text{-CH=CH}_2 + \text{HBr} \rightarrow \text{CH}_3\text{-CH(Br)-CH}_3$
+                    </div>
+                </div>
+            </div>
+
+            <!-- Periodic Table Mini Trends Guide -->
+            <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-100 shadow-sm">
+                <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-table-cells text-teal-600"></i> পর্যায় সারণির পর্যায়বৃত্ত ধর্মসমূহ (Trends of Periodic Table)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-100/50">
+                        <span class="font-bold text-teal-800 block mb-1">পারমাণবিক ব্যাসার্ধ</span>
+                        <p class="text-xs text-slate-600">একই পর্যায়ে বাম থেকে ডানে হ্রাস পায় এবং একই গ্রুপে উপর থেকে নিচে বৃদ্ধি পায়।</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-100/50">
+                        <span class="font-bold text-teal-800 block mb-1">আয়নীকরণ শক্তি</span>
+                        <p class="text-xs text-slate-600">একই পর্যায়ে বাম থেকে ডানে বৃদ্ধি পায় এবং একই গ্রুপে উপর থেকে নিচে হ্রাস পায়।</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-100/50">
+                        <span class="font-bold text-teal-800 block mb-1">তড়িৎ ঋণাত্মকতা</span>
+                        <p class="text-xs text-slate-600">গ্রুপের নিচে নামলে হ্রাস পায়, পর্যায় বরাবর ডানে অগ্রসর হলে বৃদ্ধি পায়।</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-100/50">
+                        <span class="font-bold text-teal-800 block mb-1">ইলেকট্রন আসক্তি</span>
+                        <p class="text-xs text-slate-600">বাম থেকে ডানে বৃদ্ধি এবং উপর থেকে নিচে হ্রাস পায় (ব্যতিক্রম: F ও Cl)।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= MATH SECTION ================= -->
+        <div id="math-section" class="tab-content hidden space-y-8 animate-fadeIn">
+            <!-- Header Math -->
+            <div class="border-b border-slate-200 pb-4">
+                <h2 class="text-3xl font-extrabold text-slate-800 flex items-center gap-3">
+                    <span class="p-2.5 bg-sky-500 text-white rounded-2xl"><i class="fa-solid fa-calculator"></i></span>
+                    উচ্চতর গণিত (Higher Math)
+                </h2>
+                <p class="text-slate-500 mt-2">ক্যালকুলাস এবং বীজগণিতের গুরুত্বপূর্ণ ফর্মুলা ও ইন্টারেক্টিভ সমীকরণ সমাধানকারী</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Calculus Study Guide -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-lg text-sky-700 mb-4 flex items-center gap-2">
+                            <span class="w-2 h-6 bg-sky-500 rounded-full"></span> ১. অন্তরীকরণ (Differentiation) ফর্মুলা
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="font-mono bg-slate-50 p-2 rounded">$\frac{d}{dx}(x^n) = n x^{n-1}$</li>
+                                <li class="font-mono bg-slate-50 p-2 rounded">$\frac{d}{dx}(\ln x) = \frac{1}{x}$</li>
+                                <li class="font-mono bg-slate-50 p-2 rounded">$\frac{d}{dx}(e^{ax}) = a e^{ax}$</li>
+                            </ul>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="font-mono bg-slate-50 p-2 rounded">$\frac{d}{dx}(\sin x) = \cos x$</li>
+                                <li class="font-mono bg-slate-50 p-2 rounded">$\frac{d-}{dx}(\cos x) = -\sin x$</li>
+                                <li class="font-mono bg-slate-50 p-2 rounded">$\frac{d}{dx}(u \cdot v) = u\frac{dv}{dx} + v\frac{du}{dx}$</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-lg text-sky-700 mb-4 flex items-center gap-2">
+                            <span class="w-2 h-6 bg-sky-500 rounded-full"></span> ২. যোগজীকরণ (Integration) ফর্মুলা
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="font-mono bg-slate-50 p-2 rounded">$\int x^n dx = \frac{x^{n+1}}{n+1} + C$</li>
+                                <li class="font-mono bg-slate-50 p-2 rounded">$\int \frac{1}{x} dx = \ln|x| + C$</li>
+                            </ul>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="font-mono bg-slate-50 p-2 rounded">$\int \sin x dx = -\cos x + C$</li>
+                                <li class="font-mono bg-slate-50 p-2 rounded">$\int e^x dx = e^x + C$</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quadratic Equation Solver -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-4 text-sky-600">
+                            <i class="fa-solid fa-square-root-variable text-xl"></i>
+                            <h3 class="font-bold text-lg">দ্বিঘাত সমীকরণ সলভার</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4 leading-relaxed">দ্বিঘাত সমীকরণ $ax^2 + bx + c = 0$ এর সহগগুলো ইনপুট দিন এবং সাথে সাথেই মূলদ্বয়ের মান নির্ণয় করুন।</p>
+                        
+                        <!-- Inputs -->
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-3 gap-2">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">a</label>
+                                    <input id="quad-a" type="number" value="1" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400 font-mono font-semibold text-center">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">b</label>
+                                    <input id="quad-b" type="number" value="-5" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400 font-mono font-semibold text-center">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">c</label>
+                                    <input id="quad-c" type="number" value="6" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400 font-mono font-semibold text-center">
+                                </div>
+                            </div>
+                            <button onclick="solveQuadratic()" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 rounded-xl transition shadow-md">
+                                সমাধান করো
+                            </button>
+                        </div>
+
+                        <!-- Results display -->
+                        <div class="mt-6 space-y-3 pt-4 border-t border-slate-100">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium text-slate-600">নিশ্চায়ক ($D = b^2 - 4ac$):</span>
+                                <span id="quad-result-d" class="font-mono font-bold text-sky-600 text-base">---</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium text-slate-600">প্রথম মূল ($x_1$):</span>
+                                <span id="quad-result-x1" class="font-mono font-bold text-slate-800 text-base">---</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium text-slate-600">দ্বিতীয় মূল ($x_2$):</span>
+                                <span id="quad-result-x2" class="font-mono font-bold text-slate-800 text-base">---</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100 font-mono">
+                        <span class="font-bold text-slate-700 block mb-0.5"><i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i>সাধারণ সমাধান:</span>
+                        $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= BIOLOGY SECTION ================= -->
+        <div id="biology-section" class="tab-content hidden space-y-8 animate-fadeIn">
+            <!-- Header Biology -->
+            <div class="border-b border-slate-200 pb-4">
+                <h2 class="text-3xl font-extrabold text-slate-800 flex items-center gap-3">
+                    <span class="p-2.5 bg-emerald-500 text-white rounded-2xl"><i class="fa-solid fa-dna"></i></span>
+                    জীববিজ্ঞান (Biology)
+                </h2>
+                <p class="text-slate-500 mt-2">পরীক্ষায় প্রায়শই আসা কতিপয় গুরুত্বপূর্ণ জ্ঞানমূলক সংজ্ঞাসমূহ</p>
+            </div>
+
+            <!-- Interactive Biology Flashcards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full"><i class="fa-solid fa-leaf"></i> উদ্ভিদবিজ্ঞান - কোষ</span>
+                        <h4 class="font-bold text-lg text-slate-800 mt-3 mb-2">মাইটোকন্ড্রিয়া (Mitochondria)</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed">কোষের যাবতীয় বিপাকীয় কার্যাবলীর জন্য প্রয়োজনীয় শক্তি উৎপন্নের মূল অঙ্গাণু, তাই একে কোষের 'পাওয়ার হাউস' বা শক্তির ঘর বলা হয়।</p>
+                    </div>
+                    <div class="border-t border-slate-100 pt-3 mt-4 flex justify-between items-center">
+                        <span class="text-xs text-slate-400">গুরুত্বপূর্ণ চিত্র: দ্বি-স্তরী আবরণী ও ক্রিস্টি</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full"><i class="fa-solid fa-spider"></i> প্রাণিবিজ্ঞান - জিনতত্ত্ব</span>
+                        <h4 class="font-bold text-lg text-slate-800 mt-3 mb-2">জেনোটাইপ (Genotype)</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed">কোনো জীবের বাহ্যিক বৈশিষ্ট্যের জন্য দায়ী অভ্যন্তরীণ জিনগত গঠনকে জেনোটাইপ বলে (যেমন- মটরশুঁটির লম্বার জন্য দায়ী TT বা Tt)।</p>
+                    </div>
+                    <div class="border-t border-slate-100 pt-3 mt-4 flex justify-between items-center">
+                        <span class="text-xs text-slate-400">গুরুত্বপূর্ণ অনুপাত: ৩:১ (প্রথম সূত্র)</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full"><i class="fa-solid fa-dna"></i> উদ্ভিদবিজ্ঞান - অণুজীব</span>
+                        <h4 class="font-bold text-lg text-slate-800 mt-3 mb-2">ব্যাকটেরিওফায (Bacteriophage)</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed">এমন কিছু সুনির্দিষ্ট ভাইরাস যারা ব্যাকটেরিয়া কোষকে আক্রমণ করে এবং ব্যাকটেরিয়ার অভ্যন্তরে বংশবৃদ্ধি করে কোষটিকে ধ্বংস করে ফেলে।</p>
+                    </div>
+                    <div class="border-t border-slate-100 pt-3 mt-4 flex justify-between items-center">
+                        <span class="text-xs text-slate-400">উদাহরণ: T2 ব্যাকটেরিওফায</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Biology Diagram Tips -->
+            <div class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-3xl p-6 md:p-8 shadow-sm">
+                <div class="max-w-3xl space-y-3">
+                    <h3 class="text-xl font-bold"><i class="fa-regular fa-pen-to-square mr-1"></i> জীববিজ্ঞানের চিত্র অঙ্কন ও চিহ্নিতকরণ নিয়ম:</h3>
+                    <p class="text-sm text-emerald-100 leading-relaxed">১. সবসময় পেনসিল ব্যবহার করে পরিষ্কার চিত্র অঙ্কন করার অভ্যাস করুন।<br>২. চিত্রের ডানপাশে সোজা উল্লম্ব লাইনে স্কেল ধরে চিহ্নিতকরণ (Labeling) করার চেষ্টা করবেন।<br>৩. চিত্রের নিচে অবশ্যই চিত্রের নাম (যেমন: চিত্র- টি২ ব্যাকটেরিওফায) স্পষ্ট করে লিখে দিন।</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= PLANNER SECTION ================= -->
+        <div id="planner-section" class="tab-content hidden space-y-8 animate-fadeIn">
+            <!-- Header Planner -->
+            <div class="border-b border-slate-200 pb-4">
+                <h2 class="text-3xl font-extrabold text-slate-800 flex items-center gap-3">
+                    <span class="p-2.5 bg-indigo-500 text-white rounded-2xl"><i class="fa-solid fa-calendar-check"></i></span>
+                    দৈনিক স্টাডি প্ল্যানার (Study Planner)
+                </h2>
+                <p class="text-slate-500 mt-2">আপনার পড়ার লক্ষ্যগুলো সহজে ট্র্যাক করতে ব্যবহার করুন ইন-মেমোরি টাস্ক ম্যানেজার</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Add Task Box -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 h-fit space-y-4">
+                    <h3 class="font-bold text-lg text-slate-800"><i class="fa-solid fa-plus-circle text-indigo-500 mr-1"></i> নতুন টাস্ক যোগ করুন</h3>
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">পড়ার টপিক/অধ্যায়</label>
+                        <input id="task-title" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium text-sm" placeholder="যেমন: ফিজিক্স ভেক্টর নদী-নৌকা অংক">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">বিষয় (Subject)</label>
+                        <select id="task-subject" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium text-sm">
+                            <option value="Physics">পদার্থবিজ্ঞান</option>
+                            <option value="Chemistry">রসায়ন</option>
+                            <option value="Math">উচ্চতর গণিত</option>
+                            <option value="Biology">জীববিজ্ঞান</option>
+                            <option value="Other">অন্যান্য</option>
+                        </select>
+                    </div>
+
+                    <button onclick="addTask()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition shadow-md">
+                        তালিকায় যোগ করুন
+                    </button>
+                </div>
+
+                <!-- Task List Area -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between min-h-[300px]">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-bold text-lg text-slate-800"><i class="fa-solid fa-list-check text-indigo-500 mr-1"></i> আজকের পড়ার তালিকা</h3>
+                            <span id="task-count" class="bg-indigo-50 text-indigo-600 text-xs font-bold px-3 py-1 rounded-full">০ টি কাজ বাকি</span>
+                        </div>
+
+                        <!-- Tasks Go Here -->
+                        <ul id="task-list" class="space-y-3">
+                            <!-- Placeholder Message when empty -->
+                            <div id="empty-task-placeholder" class="text-center py-10 text-slate-400">
+                                <i class="fa-solid fa-clipboard-question text-4xl mb-3 block"></i>
+                                আজকের জন্য কোনো পড়ার লক্ষ্য এখনও যোগ করা হয়নি!
+                            </div>
+                        </ul>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-4 mt-6 text-xs text-slate-400 flex items-center justify-between">
+                        <span>* এই টাস্ক লিস্টটি সাময়িক সেশন ধরে রাখবে। পেজ রিফ্রেশ করলে লিস্ট রি-সেট হবে।</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+            <div>
+                <p class="text-slate-200 font-bold text-lg">HSC Science Study Corner</p>
+                <p class="text-xs mt-1">HSC বিজ্ঞানের শিক্ষার্থীদের শিক্ষার সহায়ক ও ইন্টারেক্টিভ লার্নিং পোর্টাল।</p>
+            </div>
+            <div>
+                <p class="text-xs">&copy; 2026 HSC স্টাডি কর্নার। সর্বস্বত্ব সংরক্ষিত।</p>
+                <p class="text-[10px] text-slate-600 mt-1">Designed for interactive self-study & calculations.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts for calculations and planner -->
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            // Hide all sections
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            
+            // Show selected section
+            const activeSection = document.getElementById(`${tabId}-section`);
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+                activeSection.classList.add('block');
+            }
+
+            // Update Active Tab Styles
+            document.querySelectorAll('.tab-link').forEach(btn => {
+                btn.classList.remove('bg-indigo-900', 'text-white');
+                btn.classList.add('text-slate-100');
+            });
+
+            // Find clicked button based on onclick attribute or context
+            const eventTarget = [...document.querySelectorAll('.tab-link')].find(btn => btn.getAttribute('onclick').includes(tabId));
+            if (eventTarget) {
+                eventTarget.classList.add('bg-indigo-900', 'text-white');
+                eventTarget.classList.remove('text-slate-100');
+            }
+
+            // Close mobile menu
+            document.getElementById('nav-menu').classList.add('hidden');
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('nav-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // 1. Physics: Projectile calculation
+        function calculateProjectile() {
+            const v0 = parseFloat(document.getElementById('proj-v0').value);
+            const angleDeg = parseFloat(document.getElementById('proj-angle').value);
+            const g = 9.8;
+
+            if (isNaN(v0) || isNaN(angleDeg) || v0 <= 0 || angleDeg < 0 || angleDeg > 90) {
+                alert("দয়া করে সঠিক আদিবেগ (০ এর বেশি) এবং কোণের মান (০ থেকে ৯০ ডিগ্রি) ইনপুট দিন!");
+                return;
+            }
+
+            const angleRad = angleDeg * (Math.PI / 180);
+
+            // Calculations
+            const H = (Math.pow(v0, 2) * Math.pow(Math.sin(angleRad), 2)) / (2 * g);
+            const R = (Math.pow(v0, 2) * Math.sin(2 * angleRad)) / g;
+            const T = (2 * v0 * Math.sin(angleRad)) / g;
+
+            // Render output
+            document.getElementById('proj-result-h').innerText = `${H.toFixed(2)} m`;
+            document.getElementById('proj-result-r').innerText = `${R.toFixed(2)} m`;
+            document.getElementById('proj-result-t').innerText = `${T.toFixed(2)} s`;
+        }
+
+        // 2. Math: Quadratic equation solver
+        function solveQuadratic() {
+            const a = parseFloat(document.getElementById('quad-a').value);
+            const b = parseFloat(document.getElementById('quad-b').value);
+            const c = parseFloat(document.getElementById('quad-c').value);
+
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                alert("দয়া করে সমীকরণের সহগগুলোর সঠিক মান লিখুন!");
+                return;
+            }
+
+            if (a === 0) {
+                alert("দ্বিঘাত সমীকরণের জন্য 'a' এর মান কখনো ০ হতে পারে না!");
+                return;
+            }
+
+            const d = Math.pow(b, 2) - (4 * a * c);
+            document.getElementById('quad-result-d').innerText = d.toFixed(2);
+
+            if (d >= 0) {
+                const x1 = (-b + Math.sqrt(d)) / (2 * a);
+                const x2 = (-b - Math.sqrt(d)) / (2 * a);
+                document.getElementById('quad-result-x1').innerText = x1.toFixed(3);
+                document.getElementById('quad-result-x2').innerText = x2.toFixed(3);
+            } else {
+                // Complex Roots
+                const realPart = (-b / (2 * a)).toFixed(3);
+                const imagPart = (Math.sqrt(-d) / (2 * a)).toFixed(3);
+                document.getElementById('quad-result-x1').innerText = `${realPart} + ${imagPart}i`;
+                document.getElementById('quad-result-x2').innerText = `${realPart} - ${imagPart}i`;
+            }
+        }
+
+        // 3. Daily Study Planner (In-Memory Todo App)
+        let tasks = [];
+
+        function updateTaskUI() {
+            const listEl = document.getElementById('task-list');
+            const placeholder = document.getElementById('empty-task-placeholder');
+            const countEl = document.getElementById('task-count');
+
+            listEl.innerHTML = '';
+
+            const activeTasks = tasks.filter(t => !t.completed).length;
+            countEl.innerText = `${activeTasks} টি কাজ বাকি`;
+
+            if (tasks.length === 0) {
+                placeholder.style.display = 'block';
+                listEl.appendChild(placeholder);
+                return;
+            } else {
+                placeholder.style.display = 'none';
+            }
+
+            tasks.forEach((task, index) => {
+                const li = document.createElement('li');
+                li.className = `flex justify-between items-center p-4 rounded-xl border ${task.completed ? 'bg-slate-50 border-slate-200 text-slate-400 line-through' : 'bg-white border-slate-100 text-slate-700 shadow-sm'} transition-all`;
+                
+                // Color Tag based on subject
+                let tagColor = 'bg-slate-100 text-slate-600';
+                if (task.subject === 'Physics') tagColor = 'bg-amber-50 text-amber-700';
+                else if (task.subject === 'Chemistry') tagColor = 'bg-teal-50 text-teal-700';
+                else if (task.subject === 'Math') tagColor = 'bg-sky-50 text-sky-700';
+                else if (task.subject === 'Biology') tagColor = 'bg-emerald-50 text-emerald-700';
+
+                li.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${index})" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300">
+                        <div>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded-md ${tagColor} mr-2">${task.subject}</span>
+                            <span class="font-medium text-sm">${task.title}</span>
+                        </div>
+                    </div>
+                    <button onclick="deleteTask(${index})" class="text-red-400 hover:text-red-600 p-1 text-sm transition">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+                listEl.appendChild(li);
+            });
+        }
+
+        function addTask() {
+            const titleInput = document.getElementById('task-title');
+            const subjectSelect = document.getElementById('task-subject');
+
+            const title = titleInput.value.trim();
+            const subject = subjectSelect.value;
+
+            if (title === "") {
+                alert("দয়া করে টাস্ক বা পড়ার টপিকের নাম লিখুন!");
+                return;
+            }
+
+            tasks.push({
+                title: title,
+                subject: subject,
+                completed: false
+            });
+
+            titleInput.value = '';
+            updateTaskUI();
+        }
+
+        function toggleTask(index) {
+            tasks[index].completed = !tasks[index].completed;
+            updateTaskUI();
+        }
+
+        function deleteTask(index) {
+            tasks.splice(index, 1);
+            updateTaskUI();
+        }
+
+        // Initialize equations on load
+        window.onload = function() {
+            calculateProjectile();
+            solveQuadratic();
+            updateTaskUI();
+        }
+    </script>
+
+</body>
+</html>
+
+
+### ওয়েবসাইটটি যেভাবে টেস্ট করবেন ও চালাবেন:
+১. এই ব্রাউজারে ডানদিকের স্ক্রিনে সরাসরি ওয়েবসাইটটির প্রিভিউ দেখতে পাবেন।
+২. আপনি যদি এটি আপনার নিজের কম্পিউটারে আজীবনের জন্য সংরক্ষণ করতে চান, তবে কোড ব্লকের সম্পূর্ণ কোডটি কপি করে আপনার কম্পিউটারে একটি নতুন ফাইল বানিয়ে **`index.html`** নামে সেভ করুন।
+৩. এরপর ফাইলটির ওপরে ডাবল ক্লিক করলেই আপনার ক্রোম বা এজ ব্রাউজারে এটি ওপেন হয়ে যাবে। আপনি কোনো ইন্টারনেট কানেকশন ছাড়াও এটি অফলাইনে যেকোনো সময় ব্যবহার করতে পারবেন।
+
+আপনার পড়াশোনার সহায়ক এই ওয়েবসাইটটিতে কোনো বাড়তি ফিচার বা পছন্দের কোনো টপিক যোগ করতে চাইলে আমাকে জানান, আমি তা কোডে যুক্ত করে দেব!
